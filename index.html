@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QURO Agency | Monetización & Crecimiento Global</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Sans:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --bg: #050507;
+            --surface: #0d0d12;
+            --surface2: #13131a;
+            --accent: #00e87a;
+            --accent2: #00b8ff;
+            --gold: #f5c842;
+            --text: #f0f0f5;
+            --muted: #6b6b80;
+            --border: rgba(255, 255, 255, .07);
+            /* TIPOGRAFÍA */
+            --font-display: 'Bebas Neue', sans-serif;
+            /* Titulares — impacto máximo */
+            --font-ui: 'Barlow Condensed', sans-serif;
+            /* Labels, botones, tags */
+            --font-body: 'Instrument Sans', sans-serif;
+            /* Cuerpo — legible y refinado */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: .4;
+        }
+        
+         ::-webkit-scrollbar {
+            width: 3px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+        /* ─── NAV ─── */
+        
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 18px 0;
+            background: rgba(5, 5, 7, .92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .nav-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            letter-spacing: 4px;
+            color: var(--text);
+        }
+        
+        .logo em {
+            color: var(--accent);
+            font-style: normal;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            font-family: var(--font-ui);
+            font-size: .78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color .2s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--text);
+        }
+        
+        .nav-pill {
+            background: rgba(0, 232, 122, .1);
+            border: 1px solid rgba(0, 232, 122, .3);
+            color: var(--accent);
+            padding: 7px 16px;
+            border-radius: 100px;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-ui);
+        }
+        
+        .dot-live {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+            animation: pulse 1.5s infinite;
+            flex-shrink: 0;
+        }
+        
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: .4;
+                transform: scale(.75);
+            }
+        }
+        /* ─── HERO ─── */
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+        }
+        
+        .hero-glow {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 232, 122, .1) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -60%);
+            pointer-events: none;
+        }
+        
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-ui);
+            font-size: .72rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            opacity: 0;
+            animation: fadeUp .6s .1s forwards;
+        }
+        
+        .hero-tag::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--accent);
+        }
+        
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 10vw, 9rem);
+            line-height: .93;
+            letter-spacing: 2px;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp .7s .25s forwards;
+        }
+        
+        .hero h1 .outline {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, .22);
+            color: transparent;
+        }
+        
+        .hero h1 .hi {
+            color: var(--accent);
+        }
+        
+        .hero-sub {
+            font-family: var(--font-body);
+            font-size: 1.05rem;
+            color: var(--muted);
+            max-width: 540px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeUp .7s .4s forwards;
+        }
+        
+        .hero-cta-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp .7s .52s forwards;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: .95rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 16px 36px;
+            border-radius: 4px;
+            text-decoration: none;
+            box-shadow: 0 0 40px rgba(0, 232, 122, .3);
+            transition: transform .2s, box-shadow .2s;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 60px rgba(0, 232, 122, .5);
+        }
+        
+        .btn-ghost {
+            color: var(--text);
+            font-family: var(--font-ui);
+            font-size: .88rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: .55;
+            transition: opacity .2s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .btn-ghost:hover {
+            opacity: 1;
+        }
+        
+        .guarantee-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 232, 122, .07);
+            border: 1px solid rgba(0, 232, 122, .2);
+            padding: 10px 20px;
+            border-radius: 6px;
+            margin-top: 28px;
+            opacity: 0;
+            animation: fadeUp .7s .62s forwards;
+        }
+        
+        .guarantee-badge span {
+            font-family: var(--font-ui);
+            font-size: .76rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 72px;
+            padding-top: 48px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp .7s .72s forwards;
+        }
+        
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            letter-spacing: 1px;
+        }
+        
+        .stat-num em {
+            color: var(--accent);
+            font-style: normal;
+        }
+        
+        .stat-label {
+            font-family: var(--font-ui);
+            font-size: .72rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* ─── TICKER ─── */
+        
+        .ticker-wrap {
+            background: var(--accent);
+            overflow: hidden;
+            padding: 13px 0;
+        }
+        
+        .ticker-track {
+            display: flex;
+            white-space: nowrap;
+            animation: ticker 22s linear infinite;
+        }
+        
+        .ticker-item {
+            font-family: var(--font-ui);
+            font-size: .95rem;
+            letter-spacing: 3px;
+            font-weight: 700;
+            color: #000;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .ticker-sep {
+            color: rgba(0, 0, 0, .3);
+        }
+        
+        @keyframes ticker {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-50%);
+            }
+        }
+        /* ─── PARTNERS ─── */
+        
+        .partners {
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .partners-label {
+            text-align: center;
+            font-family: var(--font-ui);
+            font-size: .68rem;
+            letter-spacing: 3px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 36px;
+        }
+        
+        .partners-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+        
+        .partner-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: .28;
+            filter: grayscale(1);
+            transition: opacity .3s, filter .3s;
+        }
+        
+        .partner-logo:hover {
+            opacity: .9;
+            filter: grayscale(0);
+        }
+        
+        .partner-logo svg {
+            width: 26px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+        
+        .partner-logo span {
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: .5px;
+        }
+        /* ─── SECTIONS ─── */
+        
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-label {
+            font-family: var(--font-ui);
+            font-size: .7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        
+        .section-sub {
+            font-family: var(--font-body);
+            font-size: .95rem;
+            color: var(--muted);
+            max-width: 500px;
+            line-height: 1.75;
+        }
+        /* ─── STEPS ─── */
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            margin-top: 60px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .step {
+            background: var(--surface);
+            padding: 40px 32px;
+            border-right: 1px solid var(--border);
+            transition: background .3s;
+        }
+        
+        .step:last-child {
+            border-right: none;
+        }
+        
+        .step:hover {
+            background: var(--surface2);
+        }
+        
+        .step-num {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            color: rgba(255, 255, 255, .04);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(0, 232, 122, .1);
+            border: 1px solid rgba(0, 232, 122, .18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        
+        .step-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .step h4 {
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        
+        .step p {
+            font-family: var(--font-body);
+            font-size: .875rem;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+        /* ─── SERVICES ─── */
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 60px;
+        }
+        
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px 36px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color .3s, transform .3s;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .4s;
+        }
+        
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .service-card:hover {
+            border-color: rgba(0, 232, 122, .2);
+            transform: translateY(-4px);
+        }
+        
+        .service-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(0, 232, 122, .08);
+            border: 1px solid rgba(0, 232, 122, .15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .service-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .service-card h3 {
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 10px;
+        }
+        
+        .service-card p {
+            font-family: var(--font-body);
+            font-size: .875rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        
+        .service-tag {
+            display: inline-block;
+            margin-top: 20px;
+            font-family: var(--font-ui);
+            font-size: .65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 700;
+            border-left: 2px solid var(--accent);
+            padding-left: 8px;
+        }
+        /* ─── GUARANTEE ─── */
+        
+        .guarantee-section {
+            background: linear-gradient(135deg, #061409, #030d14);
+            border-top: 1px solid rgba(0, 232, 122, .12);
+            border-bottom: 1px solid rgba(0, 232, 122, .12);
+            padding: 80px 0;
+        }
+        
+        .guarantee-inner {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .guarantee-text {
+            flex: 1;
+            min-width: 260px;
+        }
+        
+        .guarantee-text h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            line-height: 1;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+        
+        .guarantee-text h2 em {
+            color: var(--accent);
+            font-style: normal;
+        }
+        
+        .guarantee-text p {
+            font-family: var(--font-body);
+            font-size: .95rem;
+            color: var(--muted);
+            line-height: 1.75;
+            max-width: 460px;
+        }
+        
+        .guarantee-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            flex-shrink: 0;
+            width: 340px;
+        }
+        
+        .g-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .g-card svg {
+            width: 18px;
+            height: 18px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .g-card strong {
+            display: block;
+            font-family: var(--font-ui);
+            font-size: .95rem;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        
+        .g-card span {
+            font-family: var(--font-body);
+            font-size: .78rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+        /* ─── INVESTOR STRIP ─── */
+        
+        .investor-strip {
+            background: linear-gradient(90deg, #0c1e12, #0a1218);
+            border-top: 1px solid rgba(0, 232, 122, .12);
+            border-bottom: 1px solid rgba(0, 232, 122, .12);
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .investor-strip h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 4rem);
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+        
+        .investor-strip h2 em {
+            color: var(--accent);
+            font-style: normal;
+        }
+        
+        .investor-strip p {
+            font-family: var(--font-body);
+            color: var(--muted);
+            font-size: .95rem;
+            max-width: 560px;
+            margin: 0 auto 32px;
+        }
+        
+        .investor-pills {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .investor-pill {
+            background: rgba(0, 232, 122, .06);
+            border: 1px solid rgba(0, 232, 122, .15);
+            color: var(--text);
+            font-family: var(--font-ui);
+            font-size: .75rem;
+            padding: 8px 20px;
+            border-radius: 100px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        /* ─── PROOF CARDS ─── */
+        
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 60px;
+        }
+        
+        .proof-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            transition: border-color .3s;
+        }
+        
+        .proof-card:hover {
+            border-color: rgba(0, 232, 122, .15);
+        }
+        
+        .proof-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        /* ASSET SLOT: foto de perfil circular */
+        
+        .proof-avatar-wrap {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+        
+        .proof-avatar-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, .1);
+            display: block;
+        }
+        /* fallback cuando no hay imagen */
+        
+        .proof-avatar-fallback {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: .9rem;
+            color: #000;
+            border: 2px solid rgba(255, 255, 255, .08);
+            position: absolute;
+            inset: 0;
+        }
+        
+        .proof-name {
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+        }
+        
+        .proof-role {
+            font-family: var(--font-body);
+            font-size: .75rem;
+            color: var(--muted);
+        }
+        
+        .proof-stars {
+            display: flex;
+            gap: 3px;
+            margin: 10px 0;
+        }
+        
+        .proof-text {
+            font-family: var(--font-body);
+            font-size: .875rem;
+            color: #ccc;
+            line-height: 1.7;
+            flex: 1;
+        }
+        
+        .proof-metric {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            background: rgba(0, 232, 122, .07);
+            border: 1px solid rgba(0, 232, 122, .15);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: .72rem;
+            color: var(--accent);
+            font-weight: 700;
+            font-family: var(--font-ui);
+            letter-spacing: 1px;
+            align-self: flex-start;
+        }
+        
+        .proof-metric svg {
+            width: 11px;
+            height: 11px;
+            flex-shrink: 0;
+        }
+        
+        .verified-badge {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(0, 232, 122, .07);
+            border: 1px solid rgba(0, 232, 122, .18);
+            color: var(--accent);
+            font-family: var(--font-ui);
+            font-size: .62rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 3px;
+        }
+        /* ─── SCREENSHOTS SECTION ─── */
+        
+        .screenshots-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border);
+        }
+        
+        .screenshots-header {
+            margin-bottom: 48px;
+        }
+        
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        
+        .screenshot-slot {
+            background: var(--surface);
+            border: 1px dashed rgba(0, 232, 122, .2);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 9/16;
+            /* móvil — cambiar a 16/9 para desktop */
+            transition: border-color .3s;
+            cursor: pointer;
+        }
+        
+        .screenshot-slot.wide {
+            aspect-ratio: 16/9;
+        }
+        
+        .screenshot-slot:hover {
+            border-color: rgba(0, 232, 122, .4);
+        }
+        /* Cuando tengas el asset: <img class="screenshot-img" src="ASSET_screenshot_1.jpg"> */
+        
+        .screenshot-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 12px;
+        }
+        /* Placeholder visual mientras no hay asset */
+        
+        .screenshot-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+        
+        .placeholder-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(0, 232, 122, .07);
+            border: 1px solid rgba(0, 232, 122, .15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .placeholder-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .placeholder-label {
+            font-family: var(--font-ui);
+            font-size: .7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        
+        .screenshot-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(0deg, rgba(5, 5, 7, .9), transparent);
+            padding: 20px 16px 14px;
+        }
+        
+        .screenshot-caption span {
+            font-family: var(--font-ui);
+            font-size: .72rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .5);
+        }
+        /* ─── PRICING ─── */
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
+            margin-top: 60px;
+            align-items: start;
+        }
+        
+        .plan {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 36px;
+            position: relative;
+            transition: border-color .3s;
+        }
+        
+        .plan:hover {
+            border-color: rgba(255, 255, 255, .13);
+        }
+        
+        .plan.featured {
+            background: linear-gradient(145deg, #071410, #060f0d);
+            border-color: rgba(0, 232, 122, .32);
+            box-shadow: 0 0 60px rgba(0, 232, 122, .06);
+        }
+        
+        .plan-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: #000;
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: .68rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 18px;
+            border-radius: 100px;
+            white-space: nowrap;
+        }
+        
+        .plan-name {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        
+        .plan-desc {
+            font-family: var(--font-body);
+            font-size: .82rem;
+            color: var(--muted);
+            margin-bottom: 28px;
+            line-height: 1.55;
+        }
+        
+        .plan-price {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            margin-bottom: 32px;
+        }
+        
+        .plan-price .amount {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            line-height: 1;
+        }
+        
+        .plan-price .period {
+            font-family: var(--font-body);
+            font-size: .85rem;
+            color: var(--muted);
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin-bottom: 36px;
+        }
+        
+        .plan-features li {
+            font-family: var(--font-body);
+            font-size: .875rem;
+            color: #ccc;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .plan-features li svg {
+            flex-shrink: 0;
+            width: 14px;
+            height: 14px;
+        }
+        
+        .plan-features li.off {
+            color: var(--muted);
+        }
+        
+        .btn-plan {
+            width: 100%;
+            padding: 14px;
+            border-radius: 6px;
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: .9rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            transition: all .2s;
+        }
+        
+        .btn-plan-ghost {
+            border: 1px solid rgba(255, 255, 255, .15);
+            color: var(--text);
+            background: transparent;
+        }
+        
+        .btn-plan-ghost:hover {
+            border-color: rgba(255, 255, 255, .4);
+            background: rgba(255, 255, 255, .04);
+        }
+        
+        .btn-plan-main {
+            background: var(--accent);
+            color: #000;
+            box-shadow: 0 0 30px rgba(0, 232, 122, .18);
+        }
+        
+        .btn-plan-main:hover {
+            box-shadow: 0 0 50px rgba(0, 232, 122, .38);
+            transform: translateY(-1px);
+        }
+        
+        .btn-plan-gold {
+            border: 1px solid rgba(245, 200, 66, .3);
+            color: var(--gold);
+            background: rgba(245, 200, 66, .05);
+        }
+        
+        .btn-plan-gold:hover {
+            background: rgba(245, 200, 66, .1);
+            border-color: var(--gold);
+        }
+        /* ─── FAQ ─── */
+        
+        .faq-list {
+            margin-top: 60px;
+            max-width: 720px;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 24px 0;
+            cursor: pointer;
+        }
+        
+        .faq-q {
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            color: var(--text);
+        }
+        
+        .faq-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .3s;
+        }
+        
+        .faq-icon svg {
+            width: 12px;
+            height: 12px;
+        }
+        
+        .faq-a {
+            font-family: var(--font-body);
+            font-size: .875rem;
+            color: var(--muted);
+            line-height: 1.75;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s, padding .3s;
+        }
+        
+        .faq-item.open .faq-a {
+            max-height: 200px;
+            padding-top: 14px;
+        }
+        
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+        /* ─── CTA FINAL ─── */
+        
+        .cta-final {
+            text-align: center;
+            padding: 120px 0;
+            background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(0, 232, 122, .04) 0%, transparent 70%);
+        }
+        
+        .cta-final h2 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 7vw, 6rem);
+            line-height: .93;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+        }
+        
+        .cta-final h2 em {
+            color: var(--accent);
+            font-style: normal;
+        }
+        
+        .cta-final p {
+            font-family: var(--font-body);
+            color: var(--muted);
+            max-width: 480px;
+            margin: 0 auto 40px;
+            line-height: 1.75;
+        }
+        
+        .avatar-stack {
+            display: flex;
+            justify-content: center;
+            margin-top: 32px;
+        }
+        
+        .av {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 2px solid var(--bg);
+            margin-left: -10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-ui);
+            font-size: .65rem;
+            font-weight: 700;
+            color: #000;
+        }
+        
+        .av:first-child {
+            margin-left: 0;
+        }
+        
+        .av-extra {
+            background: var(--surface2);
+            color: var(--muted);
+            font-size: .6rem;
+        }
+        
+        .avatar-label {
+            font-family: var(--font-body);
+            font-size: .82rem;
+            color: var(--muted);
+            text-align: center;
+            margin-top: 12px;
+        }
+        /* ─── FOOTER ─── */
+        
+        footer {
+            padding: 60px 0 40px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-brand p {
+            font-family: var(--font-body);
+            font-size: .82rem;
+            color: var(--muted);
+            max-width: 260px;
+            line-height: 1.65;
+            margin-top: 10px;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .footer-link {
+            color: var(--muted);
+            font-family: var(--font-ui);
+            font-size: .82rem;
+            text-decoration: none;
+            transition: color .2s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .footer-link:hover {
+            color: var(--text);
+        }
+        
+        .footer-bottom {
+            margin-top: 48px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .footer-bottom p {
+            font-family: var(--font-body);
+            font-size: .75rem;
+            color: var(--muted);
+        }
+        /* ─── WHATSAPP ─── */
+        
+        .wa-btn {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #25d366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, .35);
+            z-index: 200;
+            text-decoration: none;
+            transition: transform .2s, box-shadow .2s;
+        }
+        
+        .wa-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, .5);
+        }
+        /* ─── REVEAL ─── */
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .7s, transform .7s;
+        }
+        
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-28px);
+            transition: opacity .7s, transform .7s;
+        }
+        
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(28px);
+            transition: opacity .7s, transform .7s;
+        }
+        
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .delay-1 {
+            transition-delay: .1s;
+        }
+        
+        .delay-2 {
+            transition-delay: .2s;
+        }
+        
+        .delay-3 {
+            transition-delay: .3s;
+        }
+        
+        .delay-4 {
+            transition-delay: .4s;
+        }
+        /* ─── RESPONSIVE ─── */
+        
+        @media(max-width:900px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            .hero-stats {
+                gap: 28px;
+            }
+            .steps {
+                grid-template-columns: 1fr;
+            }
+            .step {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .guarantee-inner {
+                flex-direction: column;
+            }
+            .guarantee-cards {
+                width: 100%;
+            }
+            .screenshots-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        @media(max-width:600px) {
+            .hero-cta-row {
+                flex-direction: column;
+            }
+            .btn-primary,
+            .btn-ghost {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+            .proof-grid {
+                grid-template-columns: 1fr;
+            }
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- WA FLOAT -->
+    <a href="https://wa.me/TUNUMERO?text=Hola%20vengo%20de%20la%20web" class="wa-btn" title="WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff">
+            <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+    </a>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <div class="logo">QURO<em>AGENCY</em></div>
+            <ul class="nav-links">
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#resultados">Resultados</a></li>
+                <li><a href="#planes">Planes</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <div class="nav-pill"><span class="dot-live"></span> RED ABIERTA</div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-grid-bg"></div>
+        <div class="hero-glow"></div>
+        <div class="container">
+            <div class="hero-tag">Agencia de Monetización Digital · LatAm & Europa</div>
+            <h1>CONVIERTE<br>TU <span class="outline">CONTENIDO</span><br>EN <span class="hi">CAPITAL</span></h1>
+            <p class="hero-sub">Ingeniería algorítmica, gestión de marca y conexión directa con capital privado. Garantizamos crecimiento real o devolvemos tu inversión.</p>
+            <div class="hero-cta-row">
+                <a href="https://wa.me/TUNUMERO?text=Hola%20quiero%20ser%20parte%20de%20Quro%0ARed%20social%3A%0APaís%3A" class="btn-primary">Iniciar mi proceso →</a>
+                <a href="#servicios" class="btn-ghost">Ver cómo funciona ↓</a>
+            </div>
+            <div class="guarantee-badge">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span>Garantía de crecimiento 100% — si no crecés, no pagás</span>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="stat-num"><em id="c1">0</em>M+</div>
+                    <div class="stat-label">Vistas generadas</div>
+                </div>
+                <div>
+                    <div class="stat-num"><em id="c2">0</em>+</div>
+                    <div class="stat-label">Creadores activos</div>
+                </div>
+                <div>
+                    <div class="stat-num">$<em id="c3">0</em>K+</div>
+                    <div class="stat-label">En inversión gestionada</div>
+                </div>
+                <div>
+                    <div class="stat-num"><em id="c4">0</em></div>
+                    <div class="stat-label">Plataformas integradas</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap">
+        <div class="ticker-track">
+            <div class="ticker-item">CRECIMIENTO GARANTIZADO <span class="ticker-sep">·</span></div>
+            <div class="ticker-item">MONETIZACIÓN REAL <span class="ticker-sep">·</span></div>
+            <div class="ticker-item">CAPITAL PRIVADO <span class="ticker-sep">·</span></div>
+            <div class="ticker-item">ALGORITHM PARTNERS <span class="ticker-sep">·</span></div>
+            <div class="ticker-item">TU MARCA GLOBAL <span class="ticker-sep">·</span></div>
+            <div class="ticker-item">QURO AGENCY <span class="ticker-sep">·</span></div>
+            <div class="ticker-item">CRECIMIENTO GARANTIZADO <span class="ticker-sep">·</span></div>
+            <div class="ticker-item">MONETIZACIÓN REAL <span class="ticker-sep">·</span></div>
+            <div class="ticker-item">CAPITAL PRIVADO <span class="ticker-sep">·</span></div>
+            <div class="ticker-item">ALGORITHM PARTNERS <span class="ticker-sep">·</span></div>
+            <div class="ticker-item">TU MARCA GLOBAL <span class="ticker-sep">·</span></div>
+            <div class="ticker-item">QURO AGENCY <span class="ticker-sep">·</span></div>
+        </div>
+    </div>
+
+    <!-- PARTNERS -->
+    <div class="partners">
+        <div class="container">
+            <p class="partners-label">Plataformas donde operamos</p>
+            <div class="partners-row">
+                <div class="partner-logo">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"
+                            fill="#FF0000" />
+                        <polygon points="9.75,15.02 15.5,12 9.75,8.98" fill="#fff" />
+                    </svg>
+                    <span>YouTube</span>
+                </div>
+                <div class="partner-logo">
+                    <svg viewBox="0 0 24 24" fill="#f0f0f5">
+                        <path
+                            d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.78a4.85 4.85 0 0 1-1.01-.09z" />
+                    </svg>
+                    <span>TikTok</span>
+                </div>
+                <div class="partner-logo">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <defs>
+                            <radialGradient id="ig" cx="30%" cy="107%" r="150%">
+                                <stop offset="0%" stop-color="#ffd879" />
+                                <stop offset="30%" stop-color="#f77737" />
+                                <stop offset="60%" stop-color="#c13584" />
+                                <stop offset="100%" stop-color="#833ab4" />
+                            </radialGradient>
+                        </defs>
+                        <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#ig)" />
+                        <circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="1.5" fill="none" />
+                        <circle cx="17.5" cy="6.5" r="1.1" fill="#fff" />
+                    </svg>
+                    <span>Instagram</span>
+                </div>
+                <div class="partner-logo">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" fill="#1DB954" />
+                        <path d="M7 14.5c2.5-1.5 5.5-1.8 8.5-.8" stroke="#fff" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        <path d="M7.5 11.5c3-1.8 6.5-2 9.5-.5" stroke="#fff" stroke-width="1.5"
+                            stroke-linecap="round" />
+                        <path d="M8 8.5c3.5-2 7.5-2.2 10.5-.5" stroke="#fff" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
+                    <span>Spotify</span>
+                </div>
+                <div class="partner-logo">
+                    <svg viewBox="0 0 24 24" fill="#9146FF">
+                        <path d="M4 2L2 6v14h5v3h3l3-3h4l5-5V2H4zm16 13l-3 3h-5l-3 3v-3H5V4h15v11z" />
+                        <rect x="10" y="8" width="2" height="5" rx="1" />
+                        <rect x="14" y="8" width="2" height="5" rx="1" />
+                    </svg>
+                    <span>Twitch</span>
+                </div>
+                <div class="partner-logo">
+                    <svg viewBox="0 0 24 24" fill="#f0f0f5">
+                        <path
+                            d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L2.18 2.25h6.967l4.255 5.625 5.842-5.625zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                    <span>X / Twitter</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROCESS -->
+    <section id="servicios">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Proceso</span>
+                <h2 class="section-title">Así trabajamos contigo</h2>
+                <p class="section-sub">Nada de promesas vacías. Cada paso tiene entregables concretos y métricas reales.
+                </p>
+            </div>
+            <div class="steps reveal">
+                <div class="step">
+                    <div class="step-num">01</div>
+                    <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="M21 21l-4.35-4.35" />
+                        </svg></div>
+                    <h4>Diagnóstico de perfil</h4>
+                    <p>Analizamos tu contenido, audiencia y potencial de monetización con nuestro sistema de IA propietario. Identificamos exactamente dónde estás perdiendo alcance y dinero.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">02</div>
+                    <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2">
+                            <circle cx="12" cy="12" r="3" />
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14" />
+                        </svg></div>
+                    <h4>Ingeniería algorítmica</h4>
+                    <p>Optimizamos cada publicación para maximizar el alcance orgánico. Thumbnails, títulos, horarios, retención y SEO por plataforma. No es suerte, es ingeniería.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">03</div>
+                    <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23" />
+                            <path d="M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6" />
+                        </svg></div>
+                    <h4>Activación de monetización</h4>
+                    <p>Conectamos sponsors, sellos, playlists editoriales y canales de revenue directo. Activamos cada fuente de ingreso disponible para tu perfil y plataforma.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">04</div>
+                    <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                            <polyline points="16 7 22 7 22 13" />
+                        </svg></div>
+                    <h4>Reportes y escalado</h4>
+                    <p>Dashboard en tiempo real con métricas de ROI. Revisamos semanalmente y ajustamos en base al comportamiento real del algoritmo. Escalamos lo que funciona.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section style="padding-top:0;">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Servicios</span>
+                <h2 class="section-title">Lo que hacemos por vos</h2>
+            </div>
+            <div class="services-grid reveal">
+                <div class="service-card">
+                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <path d="M3 9h18M9 21V9" />
+                        </svg></div>
+                    <h3>Estrategia de contenido IA</h3>
+                    <p>Calendarios de publicación, análisis de tendencias y scripts optimizados para retención máxima y viralidad. Producción de clips con edición IA profesional.</p>
+                    <span class="service-tag">CONTENIDO</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg></div>
+                    <h3>Crecimiento de audiencia</h3>
+                    <p>Campañas de distribución orgánica, comunidades de impulso y cross-promotion entre socios de nuestra red. Sin bots, sin métodos que penalicen tu cuenta.</p>
+                    <span class="service-tag">CRECIMIENTO</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23" />
+                            <path d="M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6" />
+                        </svg></div>
+                    <h3>Conexión con inversores</h3>
+                    <p>Los planes PRO y ELITE acceden a nuestra red de inversores ángel especializados en entretenimiento digital. Financiamiento real para producción, equipos y giras.</p>
+                    <span class="service-tag">INVERSIÓN</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2">
+                            <path d="M9 18V5l12-2v13" />
+                            <circle cx="6" cy="18" r="3" />
+                            <circle cx="18" cy="16" r="3" />
+                        </svg></div>
+                    <h3>Pitching a sellos y playlists</h3>
+                    <p>Presentamos tu música a curadores de Spotify, Apple Music y sellos independientes en LatAm y Europa. Preparamos el pitch deck y acompañamos la negociación.</p>
+                    <span class="service-tag">MÚSICA</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                            <polyline points="16 7 22 7 22 13" />
+                        </svg></div>
+                    <h3>Analytics y reportería</h3>
+                    <p>Dashboard con métricas de cada plataforma, revenue real y proyecciones a 90 días. Sin lenguaje ambiguo: números concretos con fecha y contexto.</p>
+                    <span class="service-tag">ANALYTICS</span>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg></div>
+                    <h3>Imagen de marca global</h3>
+                    <p>Identidad visual, bio optimization, media kit profesional y posicionamiento editorial consistente en todas tus plataformas activas.</p>
+                    <span class="service-tag">BRANDING</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GUARANTEE -->
+    <div class="guarantee-section reveal">
+        <div class="container">
+            <div class="guarantee-inner">
+                <div class="guarantee-text">
+                    <span class="section-label">Garantía</span>
+                    <h2>CRECIMIENTO <em>100%</em><br>GARANTIZADO</h2>
+                    <p>No cobramos por prometer. Si en los primeros 30 días no ves resultados medibles en tu cuenta, devolvemos tu dinero completo. Sin preguntas, sin burocracia.</p>
+                </div>
+                <div class="guarantee-cards">
+                    <div class="g-card">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                        <strong>Garantía 30 días</strong>
+                        <span>Resultados o devolución total</span>
+                    </div>
+                    <div class="g-card">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                            <polyline points="16 7 22 7 22 13" />
+                        </svg>
+                        <strong>Métricas reales</strong>
+                        <span>Dashboard en tiempo real</span>
+                    </div>
+                    <div class="g-card">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                        <strong>Sin permanencia</strong>
+                        <span>Cancelás cuando querés</span>
+                    </div>
+                    <div class="g-card">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        <strong>Manager dedicado</strong>
+                        <span>Planes PRO y ELITE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INVESTOR -->
+    <div class="investor-strip reveal">
+        <div class="container">
+            <h2>CAPITAL PRIVADO <em>DISPONIBLE</em></h2>
+            <p>Los socios de planes PRO y ELITE son presentados mensualmente ante nuestra red de inversores ángel. Financiamiento real para producción, equipos y expansión global.</p>
+            <div class="investor-pills">
+                <span class="investor-pill">LatAm · EEUU · España</span>
+                <span class="investor-pill">Tickets desde $5,000</span>
+                <span class="investor-pill">Términos transparentes</span>
+                <span class="investor-pill">NDA incluido</span>
+                <span class="investor-pill">$620K+ asignados</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <section id="resultados">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Casos reales</span>
+                <h2 class="section-title">Lo que dicen nuestros socios</h2>
+                <p class="section-sub">Resultados verificados. Nombres reales. Métricas concretas.</p>
+            </div>
+            <div class="proof-grid reveal">
+
+                <!-- CASO 1 -->
+                <div class="proof-card">
+                    <div class="proof-header">
+                        <div class="proof-avatar-wrap">
+                            <!--
+              ASSET — foto de perfil real:
+              Reemplazá el div.proof-avatar-fallback por:
+              <img class="proof-avatar-img" src="ASSET_foto_marcos.jpg" alt="Marcos R.">
+            -->
+                            <img class="proof-avatar-img" src="ASSET_foto_marcos.jpg" alt="Marcos R.">
+                        </div>
+                        <div>
+                            <div class="proof-name">Marcos R.</div>
+                            <div class="proof-role">Músico independiente · Argentina</div>
+                        </div>
+                        <div class="verified-badge">
+                            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> Verificado
+                        </div>
+                    </div>
+                    <div class="proof-stars">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c842">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c842">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c842">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c842">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c842">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                    </div>
+                    <p class="proof-text">"En 6 semanas mis streams en Spotify pasaron de 8.000 a 94.000 mensuales. La estrategia de playlists fue exactamente lo que necesitaba. Ahora estoy en conversaciones con un sello en Madrid."</p>
+                    <span class="proof-metric">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                            <polyline points="16 7 22 7 22 13" />
+                        </svg>
+                        +1,075% streams Spotify
+                    </span>
+                </div>
+
+                <!-- CASO 2 -->
+                <div class="proof-card">
+                    <div class="proof-header">
+                        <div class="proof-avatar-wrap">
+                            <!--
+              ASSET — foto de perfil real:
+              <img class="proof-avatar-img" src="ASSET_foto_valentina.jpg" alt="Valentina L.">
+            -->
+                            <img class="proof-avatar-img" src="ASSET_foto_valentina.jpg" alt="Valentina L.">
+                        </div>
+                        <div>
+                            <div class="proof-name">Rocio L.</div>
+                            <div class="proof-role">Gamer / YouTube · México</div>
+                        </div>
+                        <div class="verified-badge">
+                            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> Verificado
+                        </div>
+                    </div>
+                    <div class="proof-stars">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c842">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c842">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c842">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c842">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c842">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                    </div>
+                    <p class="proof-text">"Mi canal llevaba 3 años estancado en 4.000 subs. A los 2 meses con QURO crucé los 40K. Revisaron cada detalle: thumbnails, títulos y estructura del video. No es magia, es método."
+                    </p>
+                    <span class="proof-metric">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="8.5" cy="7" r="4" />
+                            <polyline points="17 11 19 13 23 9" />
+                        </svg>
+                        40K subs en 60 días
+                    </span>
+                </div>
+
+                <!-- CASO 3 -->
+                <div class="proof-card">
+                    <div class="proof-header">
+                        <div class="proof-avatar-wrap">
+                            <!--
+              ASSET — foto de perfil real:
+              <img class="proof-avatar-img" src="ASSET_foto_diego.jpg" alt="Diego S.">
+            -->
+                            <img class="proof-avatar-img" src="ASSET_foto_diego.jpg" alt="Diego S.">
+                        </div>
+                        <div>
+                            <div class="proof-name">Diego S.</div>
+                            <div class="proof-role">Artista / Productor · Colombia</div>
+                        </div>
+                        <div class="verified-badge">
+                            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg> Verificado
+                        </div>
+                    </div>
+                    <div class="proof-stars">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c842">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c842">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c842">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c842">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="#f5c842">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                    </div>
+                    <p class="proof-text">"El acceso a inversores fue lo que cambió todo. Conseguí financiamiento de la red QURO para producir mi primer EP. Eso no lo conseguís solo. El equipo me acompañó hasta cerrar el trato."</p>
+                    <span class="proof-metric">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23" />
+                            <path d="M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6" />
+                        </svg>
+                        Seed Capital cerrado
+                    </span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- SCREENSHOTS / MAS REFERENCIAS -->
+    <!-- SCREENSHOTS / MAS REFERENCIAS -->
+    <section class="screenshots-section">
+        <div class="container">
+            <div class="screenshots-header reveal">
+                <span class="section-label">Más referencias</span>
+                <h2 class="section-title">Evidencia real de impacto</h2>
+            </div>
+
+            <!-- SECCIÓN DE MÉTRICAS (YOUTUBE) - Ahora más compacta -->
+            <div class="metrics-highlight-wrapper reveal">
+                <div class="metrics-grid-compact">
+                    <!-- Chat previo -->
+                    <div class="screenshot-slot size-sm">
+                        <img class="screenshot-img" src="ASSET_screenshot_1.jpg" alt="Chat cliente">
+                        <div class="screenshot-caption"><span>Chat · Estrategia</span></div>
+                    </div>
+
+                    <!-- Métrica de los 10k (Imagen: 595165fd11b93e0b23211ef5cf1abb85.jpg) -->
+                    <div class="screenshot-slot size-md metric-main">
+                        <img class="screenshot-img" src="ASSET_screenshot_2.jpg" alt="Métricas YouTube Studio">
+                        <div class="screenshot-caption"><span>Métricas · YouTube Studio</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN DE CHATS (RESTO) - En un grid más pequeño -->
+            <div class="screenshots-grid-mini">
+                <div class="screenshot-slot mini">
+                    <img class="screenshot-img" src="ASSET_screenshot_3.jpg" alt="Chat confirmación">
+                    <div class="screenshot-caption"><span>Chat · Inversión</span></div>
+                </div>
+
+                <div class="screenshot-slot mini">
+                    <img class="screenshot-img" src="" alt="Sponsor">
+                    <div class="screenshot-caption"><span>DM · Sponsor</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- PRICING -->
+    <section id="planes">
+        <div class="container">
+            <div class="reveal" style="text-align:center;">
+                <span class="section-label" style="display:block;text-align:center;">Planes</span>
+                <h2 class="section-title">Elegí tu nivel de compromiso</h2>
+                <p class="section-sub" style="margin:0 auto;text-align:center;">Sin contratos a largo plazo. Cancelás cuando querés.</p>
+            </div>
+            <div class="pricing-grid reveal">
+
+                <div class="plan">
+                    <div class="plan-name">ALGORITHM SPARK</div>
+                    <p class="plan-desc">Para creadores que recién comienzan a tomarse en serio su crecimiento.</p>
+                    <div class="plan-price"><span class="amount">$10</span><span class="period">.99 /mes</span></div>
+                    <ul class="plan-features">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Auditoría de perfil con IA</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Manual de tendencias 2026</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Optimización de hashtags y SEO</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Análisis semanal de algoritmo</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Soporte vía ticket</li>
+                        <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="#6b6b80" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>Red de inversores</li>
+                        <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="#6b6b80" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>Clips IA profesionales</li>
+                    </ul>
+                    <a href="https://wa.me/TUNUMERO?text=Hola%20quiero%20el%20Plan%20ALGORITHM%20SPARK" class="btn-plan btn-plan-ghost">Empezar ahora</a>
+                </div>
+
+                <div class="plan featured">
+                    <div class="plan-badge">Más solicitado</div>
+                    <div class="plan-name">VIRAL SURGE</div>
+                    <p class="plan-desc">Para creadores que quieren escalar ingresos y conectar con capital real.</p>
+                    <div class="plan-price"><span class="amount">$30</span><span class="period">.99 /mes</span></div>
+                    <ul class="plan-features">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Todo lo del plan Spark</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>15 viral clips edición IA Pro</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Boost de retención visual</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Red de influencia privada</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Presentación mensual a inversores</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Soporte directo por WhatsApp</li>
+                        <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="#6b6b80" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>Manager 1:1 dedicado</li>
+                    </ul>
+                    <a href="https://wa.me/TUNUMERO?text=Hola%20quiero%20el%20Plan%20VIRAL%20SURGE" class="btn-plan btn-plan-main">Quiero este plan →</a>
+                </div>
+
+                <div class="plan">
+                    <div class="plan-name">EMPIRE STATUS</div>
+                    <p class="plan-desc">Gestión 360° para quienes van en serio por una carrera global.</p>
+                    <div class="plan-price"><span class="amount">$50</span><span class="period">.00 /mes</span></div>
+                    <ul class="plan-features">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Todo lo del plan Viral Surge</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Gestión completa de perfil 360°</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Reporte directo a inversores ángel</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Pitching a sellos y curadores</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Consultoría de imagen VIP</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>Manager dedicado 1:1</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="#00e87a" stroke-width="2.5">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>SLA de respuesta prioritaria</li>
+                    </ul>
+                    <a href="https://wa.me/TUNUMERO?text=Hola%20quiero%20el%20Plan%20EMPIRE%20STATUS" class="btn-plan btn-plan-gold">Aplicar a Elite</a>
+                </div>
+
+            </div>
+            <p style="text-align:center;font-family:var(--font-body);font-size:.8rem;color:var(--muted);margin-top:28px;">
+                Todos los planes incluyen garantía de 30 días. Sin permanencia. Cancelás en cualquier momento.</p>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="padding-bottom:60px;background:var(--surface);border-top:1px solid var(--border);">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-label">Preguntas frecuentes</span>
+                <h2 class="section-title">Lo que nos preguntan siempre</h2>
+            </div>
+            <div class="faq-list reveal">
+                <div class="faq-item">
+                    <div class="faq-q">¿Necesito muchos seguidores para unirme? <span class="faq-icon"><svg
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg></span></div>
+                    <div class="faq-a">No. Trabajamos con creadores desde cero. Lo que evaluamos es la calidad del contenido y el compromiso, no los números actuales. Si tenés talento y consistencia, QURO puede escalar desde donde estés.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">¿En qué consiste la garantía de crecimiento? <span class="faq-icon"><svg
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg></span></div>
+                    <div class="faq-a">Si en los primeros 30 días no registrás crecimiento medible en seguidores, alcance o streams, te devolvemos el 100% del plan abonado. Sin preguntas, sin burocracia. La garantía aplica a todos los planes desde el primer mes.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">¿Qué pasa si quiero cancelar? <span class="faq-icon"><svg viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg></span></div>
+                    <div class="faq-a">Podés cancelar en cualquier momento. Sin penalidades ni permanencia mínima. Solo avisás por WhatsApp con 5 días de anticipación y el acceso se mantiene hasta el fin del período contratado.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">¿Cómo funciona el acceso a inversores? <span class="faq-icon"><svg
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg></span></div>
+                    <div class="faq-a">En los planes PRO y ELITE armamos un pitch deck con tus métricas reales y lo presentamos mensualmente ante nuestra red de inversores ángel. Los términos de cualquier acuerdo son negociados directamente entre vos y el inversor. QURO
+                        acompaña el proceso completo.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">¿Los métodos son seguros para mis cuentas? <span class="faq-icon"><svg
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg></span></div>
+                    <div class="faq-a">Completamente. No usamos bots, intercambios artificiales ni ninguna práctica que viole los términos de servicio de YouTube, TikTok, Instagram o Spotify. Todo nuestro crecimiento es orgánico y conforme a las políticas de cada plataforma.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">¿Trabajan con músicos, gamers y creadores de video? <span class="faq-icon"><svg
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg></span></div>
+                    <div class="faq-a">Sí. Tenemos verticales específicas para cada tipo de creador con estrategias diferenciadas por plataforma. Músicos, streamers, youtubers, tiktokers, podcasters y creators de nicho. El requisito es contenido activo y ganas de escalar.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-final">
+        <div class="container">
+            <p class="section-label reveal" style="display:block;text-align:center;">Último paso</p>
+            <h2 class="reveal delay-1">EL TALENTO<br>NO <em>ESCALA SOLO</em></h2>
+            <p class="reveal delay-2">Las plazas son limitadas. Seleccionamos a cada creador manualmente para garantizar la calidad del servicio. Si llegaste hasta acá, es porque estás listo.</p>
+            <a href="https://wa.me/TUNUMERO?text=Hola%2C%20quiero%20aplicar%20a%20QURO%0A%0ARed%20social%3A%0APaís%3A%0AMétodos%20de%20pago%3A" class="btn-primary reveal delay-3">Solicitar mi lugar →</a>
+            <div class="avatar-stack reveal delay-4">
+                <div class="av" style="background:linear-gradient(135deg,var(--accent),var(--accent2));">MR</div>
+                <div class="av" style="background:#ff0000;color:#fff;">VL</div>
+                <div class="av" style="background:linear-gradient(135deg,#f5c842,#ff8c00);color:#000;">DS</div>
+                <div class="av" style="background:#9146FF;color:#fff;">LC</div>
+                <div class="av av-extra">+336</div>
+            </div>
+            <p class="avatar-label reveal delay-4">340 creadores ya creciendo con QURO</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <div class="logo">QURO<em style="color:var(--accent)">AGENCY</em></div>
+                    <p>Monetización y crecimiento para creadores digitales en LatAm y el mundo. Operamos con excelencia desde 2023.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#servicios" class="footer-link">Servicios</a>
+                    <a href="#resultados" class="footer-link">Resultados</a>
+                    <a href="#planes" class="footer-link">Planes</a>
+                    <a href="#faq" class="footer-link">FAQ</a>
+                    <a href="https://wa.me/TUNUMERO" class="footer-link">Contacto</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>La red de inversores está sujeta a términos de confidencialidad. El acceso a inversores está condicionado al cumplimiento de criterios de evaluación de QURO. Los resultados individuales dependen del contenido, la consistencia y la disciplina
+                    del creador. QURO Agency no garantiza éxito comercial específico.</p>
+                <p>QURO Agency Global © 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* COUNTERS */
+        function animateCounter(el, target, isDecimal) {
+            let t0 = null;
+            const dur = 1800;
+            const step = ts => {
+                if (!t0) t0 = ts;
+                const p = Math.min((ts - t0) / dur, 1);
+                const e = 1 - Math.pow(1 - p, 3);
+                el.textContent = isDecimal ? (e * target).toFixed(1) : Math.floor(e * target);
+                if (p < 1) requestAnimationFrame(step);
+                else el.textContent = isDecimal ? target.toFixed(1) : target;
+            };
+            requestAnimationFrame(step);
+        }
+
+        /* REVEAL */
+        const ro = new IntersectionObserver(es => {
+            es.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add('visible');
+            });
+        }, {
+            threshold: .1
+        });
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(r => ro.observe(r));
+
+        /* STAT COUNTERS */
+        let counted = false;
+        const co = new IntersectionObserver(es => {
+            if (es[0].isIntersecting && !counted) {
+                counted = true;
+                animateCounter(document.getElementById('c1'), 120);
+                animateCounter(document.getElementById('c2'), 340);
+                animateCounter(document.getElementById('c3'), 620);
+                animateCounter(document.getElementById('c4'), 6);
+            }
+        }, {
+            threshold: .5
+        });
+        co.observe(document.querySelector('.hero-stats'));
+
+        /* FAQ */
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.querySelector('.faq-q').addEventListener('click', () => {
+                const open = item.classList.contains('open');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                if (!open) item.classList.add('open');
+            });
+        });
+    </script>
+</body>
+
+</html>
